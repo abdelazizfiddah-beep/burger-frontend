@@ -1,0 +1,530 @@
+@use '../../../variables' as *;
+
+/* GLOBAL LAYOUT */
+
+:host {
+    display: block;
+    background: $bg-color;
+    color: $main-text;
+    font-family: Arial, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        sans-serif;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* HEADER */
+
+.header {
+    padding-top: 24px;
+    padding-bottom: 16px;
+
+    &__inner {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    &__logo span {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900; // BLACK
+        font-size: 18px;
+        letter-spacing: 0.2em;
+    }
+
+    &__nav {
+        text-align: right;
+    }
+
+    &__nav-title {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300; // LIGHT
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        margin: 0 0 6px;
+        color: $yellow-text;
+    }
+
+    &__nav-list {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        a {
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            font-weight: 400; // REGULAR
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: $main-text;
+            text-decoration: none;
+
+            &:hover {
+                color: $yellow-text;
+            }
+        }
+    }
+}
+
+/* HERO */
+
+.hero {
+    padding-top: 60px; // espace entre header et hero
+
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.2fr);
+        gap: 60px;
+        align-items: flex-start;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__content {
+        max-width: 540px;
+    }
+
+    &__tagline {
+        display: block;
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        color: $yellow-text;
+    }
+
+    &__title {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $big-title-size; // 72px
+        line-height: 0.95;
+        margin: 0 0 28px;
+    }
+
+    &__sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__widget {
+        background: $light-gray-bg;
+        border-radius: 12px;
+        padding: 18px 20px;
+
+        &--food {
+            border-left: 4px solid $orange-button;
+        }
+
+        &--tweets {
+            border-left: 4px solid $yellow-button;
+        }
+
+        h3 {
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            margin: 0 0 8px;
+        }
+
+        p {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+    }
+}
+
+/* BOUTONS GÉNÉRIQUES */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    padding: 12px 32px;
+}
+
+/* ORDER NOW */
+
+.btn--primary {
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    font-weight: 900; // BLACK
+    font-size: 18px; // Order Now
+    background: $orange-button;
+    color: $main-text;
+}
+
+/* AUTRES BOUTONS */
+
+.btn--yellow,
+.btn--green {
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    font-weight: 700; // BOLD
+    font-size: 23px; // Buttons
+}
+
+.btn--yellow {
+    background: $yellow-button;
+    color: $black-text;
+}
+
+.btn--green {
+    background: $green-button;
+    color: $main-text;
+}
+
+/* ABOUT */
+
+.about {
+    background: $light-gray-bg;
+
+    &__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    &__text h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size; // 36px
+        margin: 0 0 8px;
+    }
+
+    &__text h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300;
+        font-size: $small-title-size;
+        margin: 0 0 12px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__text p {
+        max-width: 480px;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+    }
+}
+
+/* HOT DEAL */
+
+.hot-deal {
+    background: $bg-color;
+
+    &__inner h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size;
+        margin: 0 0 8px;
+    }
+
+    &__inner h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300;
+        font-size: $small-title-size;
+        margin: 0 0 12px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__inner p {
+        max-width: 540px;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+    }
+}
+
+/* MENU */
+
+.menu {
+    background: $bg-color;
+
+    &__header h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size;
+        margin: 0 0 6px;
+    }
+
+    &__header h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300;
+        font-size: $small-title-size;
+        margin: 0 0 24px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    &__item {
+        padding: 16px 18px;
+        border-radius: 12px;
+        background: $light-gray-bg;
+
+        h4 {
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            font-weight: 700;
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 18px;
+            font-family: Arial, sans-serif;
+            opacity: 0.9;
+        }
+    }
+}
+
+/* REVIEWS */
+
+.reviews {
+    background: $bg-color;
+
+    &__header h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size;
+        margin: 0 0 6px;
+    }
+
+    &__header h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300;
+        font-size: $small-title-size;
+        margin: 0 0 24px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__list {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+}
+
+.review-card {
+    background: $light-gray-bg;
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: left;
+
+    &__stars {
+        color: $yellow-text;
+        margin-bottom: 8px;
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+    }
+
+    &__text {
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    &__author {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+}
+
+/* CONTACT */
+
+.contact {
+    background: $secondary-bg-color;
+    color: $main-text;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 32px;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__form h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size;
+        margin: 0 0 6px;
+    }
+
+    &__form h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300;
+        font-size: $small-title-size;
+        margin: 0 0 12px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__form p {
+        margin: 0 0 16px;
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    label {
+        font-size: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        input,
+        textarea {
+            font: inherit;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+
+        textarea {
+            min-height: 80px;
+        }
+    }
+
+    &__info h3 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 700;
+    }
+
+    &__info p {
+        margin: 0 0 6px;
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+    }
+}
+
+/* WIDGETS + NEWSLETTER */
+
+.widgets {
+    background: $bg-color;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.widget {
+    background: $light-gray-bg;
+    border-radius: 12px;
+    padding: 18px 16px;
+
+    h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 700;
+    }
+
+    p {
+        margin: 0;
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+    }
+
+    &--links ul {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+
+        li+li {
+            margin-top: 4px;
+        }
+
+        a {
+            color: $main-text;
+            text-decoration: none;
+            font-size: 14px;
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+
+            &:hover {
+                color: $yellow-text;
+            }
+        }
+    }
+
+    &--newsletter form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        label {
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            input {
+                font: inherit;
+                padding: 8px 10px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+            }
+        }
+
+        .btn {
+            align-self: flex-start;
+        }
+    }
+}

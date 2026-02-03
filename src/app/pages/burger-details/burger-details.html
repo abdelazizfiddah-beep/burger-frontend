@@ -1,0 +1,44 @@
+<section class="burger-details">
+    <div class="container">
+        <header class="burger-details__header">
+            <p class="burger-details__eyebrow">BURGER</p>
+            <h1 class="burger-details__title">
+                BURGER <span>#DETAILS</span>
+            </h1>
+
+            <a class="burger-details__back-link" routerLink="/burgers">
+                ← BACK TO BURGERS
+            </a>
+        </header>
+
+        @if (isLoading()) {
+        <div class="burger-details__state">
+            Loading burger...
+        </div>
+        }
+
+        @if (!isLoading() && error()) {
+        <div class="burger-details__state burger-details__state--error">
+            {{ error() }}
+        </div>
+        }
+
+        @if (!isLoading() && !error() && burger()) {
+        <div class="burger-details__content">
+            <div class="burger-details__image-wrapper" *ngIf="burger()?.photo">
+                <img class="burger-details__image" [src]="'/images/burgers/' + burger()!.photo" [alt]="burger()!.nom" />
+            </div>
+
+            <div class="burger-details__info">
+                <h2 class="burger-details__name">
+                    {{ burger()!.nom }}
+                </h2>
+
+                <p class="burger-details__description">
+                    {{ burger()!.description }}
+                </p>
+            </div>
+        </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,47 @@
+<section class="burgers-page">
+    <div class="container">
+        <header class="burgers-page__header">
+            <p class="burgers-page__eyebrow">BURGER</p>
+            <h1 class="burgers-page__title">
+                OUR <span>#DELICIOUS BURGERS</span>
+            </h1>
+        </header>
+
+        @if (isLoading()) {
+        <div class="burgers-page__state">
+            Loading burgers...
+        </div>
+        }
+
+        @if (!isLoading() && error()) {
+        <div class="burgers-page__state burgers-page__state--error">
+            {{ error() }}
+        </div>
+        }
+
+        @if (!isLoading() && !error()) {
+        <div class="burgers-grid">
+            @for (burger of burgers(); track burger.id) {
+            <article class="burger-card">
+                @if (burger.photo) {
+                <div class="burger-card__image-wrapper">
+                    <img class="burger-card__image" [src]="'/images/burgers/' + burger.photo" [alt]="burger.nom" />
+                </div>
+                }
+
+                <div class="burger-card__content">
+                    <h2 class="burger-card__title">{{ burger.nom }}</h2>
+                    <p class="burger-card__description">
+                        {{ burger.description }}
+                    </p>
+
+                    <a class="burger-card__link" [routerLink]="['/burgers', burger.id]">
+                        VIEW DETAILS
+                    </a>
+                </div>
+            </article>
+            }
+        </div>
+        }
+    </div>
+</section>

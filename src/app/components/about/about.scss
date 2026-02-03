@@ -1,0 +1,65 @@
+@use '../../../variables' as *;
+
+.about {
+    background: $light-gray-bg;
+    color: $main-text;
+    padding: 80px 0;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    &__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    &__text h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900; // Big title style
+        font-size: $small-title-size; // 36px
+        margin: 0 0 8px;
+    }
+
+    &__text h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300; // LIGHT
+        font-size: $small-title-size;
+        margin: 0 0 12px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__text p {
+        max-width: 480px;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+    }
+
+    &__cta {
+        flex-shrink: 0;
+    }
+
+    &__button {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 700; // BOLD
+        font-size: 23px; // Buttons
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        padding: 12px 32px;
+        background: $yellow-button;
+        color: $black-text;
+    }
+}

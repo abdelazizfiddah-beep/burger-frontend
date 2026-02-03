@@ -1,0 +1,106 @@
+@use '../../../variables' as *;
+
+.burger-details {
+    padding: 80px 0;
+    background: $bg-color;
+    color: $main-text;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    &__header {
+        margin-bottom: 32px;
+    }
+
+    &__eyebrow {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: $yellow-text;
+        margin: 0 0 12px;
+    }
+
+    &__title {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $big-title-size;
+        line-height: 0.95;
+        margin: 0 0 12px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__back-link {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: $yellow-text;
+        text-decoration: none;
+
+        &:hover {
+            color: $orange-button;
+        }
+    }
+
+    &__state {
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+
+        &--error {
+            color: #ff8080;
+        }
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+        gap: 40px;
+        align-items: flex-start;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__image-wrapper {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 16px;
+        background: $light-gray-bg;
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    &__info {
+        padding-top: 8px;
+    }
+
+    &__name {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size;
+        margin: 0 0 12px;
+    }
+
+    &__description {
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
+        margin: 0;
+    }
+}

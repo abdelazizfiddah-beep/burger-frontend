@@ -1,0 +1,21 @@
+<section class="reviews">
+    <h2 class="reviews__title">Ce que disent nos clients</h2>
+
+    @if (isLoading()) {
+    <p>Chargement des avis...</p>
+    } @else if (error()) {
+    <p class="reviews__error">{{ error() }}</p>
+    } @else {
+    <div class="reviews__list">
+        @for (item of avis(); track item.id) {
+        <article class="review">
+            <h3 class="review__author">{{ item.auteur }}</h3>
+            <p class="review__note">Note : {{ item.note }}/5</p>
+            <p class="review__commentaire">{{ item.commentaire }}</p>
+        </article>
+        } @empty {
+        <p>Aucun avis pour le moment.</p>
+        }
+    </div>
+    }
+</section>

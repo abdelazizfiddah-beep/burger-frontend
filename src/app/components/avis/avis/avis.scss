@@ -1,0 +1,71 @@
+@use '../../../../variables' as *;
+
+
+.reviews {
+    padding: 80px 0;
+    background: $bg-color;
+    color: $main-text;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    &__header h2 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 900;
+        font-size: $small-title-size;
+        margin: 0 0 6px;
+    }
+
+    &__header h3 {
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+        font-weight: 300;
+        font-size: $small-title-size;
+        margin: 0 0 24px;
+
+        span {
+            color: $yellow-text;
+        }
+    }
+
+    &__state {
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+
+        &--error {
+            color: #ff8080;
+        }
+    }
+
+    &__list {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+}
+
+.review-card {
+    background: $light-gray-bg;
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: left;
+
+    &__stars {
+        color: $yellow-text;
+        margin-bottom: 8px;
+        font-family: 'Roboto Condensed', Arial, sans-serif;
+    }
+
+    &__text {
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    &__author {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+}
